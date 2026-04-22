@@ -54,7 +54,7 @@ def apply_subexpression_defaults(expr):
 
 
 def is_fusable(element):
-    return element['type'] == 'range' or element['type'] == 'char' or element['type'] == 'any_of_chars'
+    pass
 
 
 def partition(pred, a):
@@ -71,9 +71,7 @@ def fuse_elements(elements):
     [fusables, rest] = partition(is_fusable, elements)
 
     def map_el(el):
-        if el['type'] == 'char' or el['type'] == 'any_of_chars':
-            return el['value']
-        return '{}-{}'.format(el['value'][0], el['value'][1])
+        pass
 
     fused = ''.join(map(map_el, fusables))
     return [fused, rest]

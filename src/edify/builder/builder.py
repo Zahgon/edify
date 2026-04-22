@@ -53,14 +53,10 @@ class RegexBuilder:
         }
 
     def ascii_only(self):
-        next = clone(self)
-        next.state['flags']['A'] = True
-        return next
+        pass
 
     def debug(self):
-        next = clone(self)
-        next.state['flags']['D'] = True
-        return next
+        pass
 
     def ignore_case(self):
         next = clone(self)
@@ -73,14 +69,10 @@ class RegexBuilder:
         return next
 
     def dot_all(self):
-        next = clone(self)
-        next.state['flags']['S'] = True
-        return next
+        pass
 
     def verbose(self):
-        next = clone(self)
-        next.state['flags']['X'] = True
-        return next
+        pass
 
     def get_current_frame(self):
         return self.state['stack'][len(self.state['stack']) - 1]
@@ -102,10 +94,7 @@ class RegexBuilder:
         return element
 
     def frame_creating_element(self, type_fn):
-        next = clone(self)
-        new_frame = create_stack_frame(type_fn)
-        next.state['stack'].append(new_frame)
-        return next
+        pass
 
     def tracked_named_group(self, name):
         assertion(type(name) is str, must_be_a_string("Name", type(name)))
@@ -141,40 +130,40 @@ class RegexBuilder:
         return self.match_element(t['any_char'])
 
     def whitespace_char(self):
-        return self.match_element(t['whitespace_char'])
+        pass
 
     def non_whitespace_char(self):
-        return self.match_element(t['non_whitespace_char'])
+        pass
 
     def digit(self):
-        return self.match_element(t['digit'])
+        pass
 
     def non_digit(self):
-        return self.match_element(t['non_digit'])
+        pass
 
     def word(self):
-        return self.match_element(t['word'])
+        pass
 
     def non_word(self):
-        return self.match_element(t['non_word'])
+        pass
 
     def word_boundary(self):
-        return self.match_element(t['word_boundary'])
+        pass
 
     def non_word_boundary(self):
-        return self.match_element(t['non_word_boundary'])
+        pass
 
     def new_line(self):
-        return self.match_element(t['new_line'])
+        pass
 
     def carriage_return(self):
-        return self.match_element(t['carriage_return'])
+        pass
 
     def tab(self):
-        return self.match_element(t['tab'])
+        pass
 
     def null_byte(self):
-        return self.match_element(t['null_byte'])
+        pass
 
     def named_back_reference(self, name):
         assertion(name in self.state['named_groups'], named_group_does_not_exist(name))
@@ -189,37 +178,37 @@ class RegexBuilder:
         return self.match_element(t['back_reference'](index))
 
     def any_of(self):
-        return self.frame_creating_element(t['any_of'])
+        pass
 
     def group(self):
-        return self.frame_creating_element(t['group'])
+        pass
 
     def assert_ahead(self):
-        return self.frame_creating_element(t['assert_ahead'])
+        pass
 
     def assert_not_ahead(self):
-        return self.frame_creating_element(t['assert_not_ahead'])
+        pass
 
     def assert_behind(self):
-        return self.frame_creating_element(t['assert_behind'])
+        pass
 
     def assert_not_behind(self):
-        return self.frame_creating_element(t['assert_not_behind'])
+        pass
 
     def optional(self):
         return self.quantifier_element('optional')
 
     def zero_or_more(self):
-        return self.quantifier_element('zero_or_more')
+        pass
 
     def zero_or_more_lazy(self):
-        return self.quantifier_element('zero_or_more_lazy')
+        pass
 
     def one_or_more(self):
-        return self.quantifier_element('one_or_more')
+        pass
 
     def one_or_more_lazy(self):
-        return self.quantifier_element('one_or_more_lazy')
+        pass
 
     def exactly(self, count):
         assertion(type(count) is int and count > 0, must_be_positive_integer('count'))
@@ -230,35 +219,13 @@ class RegexBuilder:
         return self
 
     def at_least(self, count):
-        assertion(type(count) is int and count > 0, must_be_positive_integer('count'))
-        next = clone(self)
-        current_frame = next.get_current_frame()
-        # if current_frame['quantifier'] is not None:
-        #     raise Exception(unable_to_quantify("at_least", current_frame['quantifier']['type']))
-        current_frame['quantifier'] = t['at_least'](count)
-        return next
+        pass
 
     def between(self, x, y):
-        assertion(type(x) is int and x >= 0, must_be_integer_greater_than_zero('x'))
-        assertion(type(y) is int and y > 0, must_be_positive_integer('y'))
-        assertion(x < y, 'X must be less than Y.')
-        next = clone(self)
-        current_frame = next.get_current_frame()
-        # if current_frame['quantifier'] is not None:
-        #     raise Exception(unable_to_quantify("between", current_frame['quantifier']['type']))
-        current_frame['quantifier'] = t['between'](x, y)
-        return next
+        pass
 
     def between_lazy(self, x, y):
-        assertion(type(x) is int and x >= 0, must_be_integer_greater_than_zero('x'))
-        assertion(type(y) is int and y > 0, must_be_positive_integer('y'))
-        assertion(x < y, 'X must be less than Y.')
-        next = clone(self)
-        current_frame = next.get_current_frame()
-        # if current_frame['quantifier'] is not None:
-        #     raise Exception(unable_to_quantify("between_lazy", current_frame['quantifier']['type']))
-        current_frame['quantifier'] = t['between_lazy'](x, y)
-        return next
+        pass
 
     def start_of_input(self):
         assertion(self.state['has_defined_start'] is False, start_input_already_defined())
@@ -276,11 +243,7 @@ class RegexBuilder:
         return next
 
     def any_of_chars(self, chars):
-        next = clone(self)
-        element_value = t['any_of_chars'](escape_special(chars))
-        current_frame = next.get_current_frame()
-        current_frame['elements'].append(next.apply_quantifier(element_value))
-        return next
+        pass
 
     def end(self):
         assertion(len(self.state['stack']) > 1, can_not_end_while_building_root_exp())
@@ -291,34 +254,13 @@ class RegexBuilder:
         return next
 
     def anything_but_string(self, string):
-        assertion(type(string) is str, must_be_a_string('Value', string))
-        assertion(len(string) > 0, must_be_one_character('Value'))
-        next = clone(self)
-        element_value = t['anything_but_string'](escape_special(string))
-        current_frame = next.get_current_frame()
-        current_frame['elements'].append(next.apply_quantifier(element_value))
-        return next
+        pass
 
     def anything_but_chars(self, chars):
-        assertion(type(chars) is str, must_be_a_string('Value', chars))
-        assertion(len(chars) > 0, must_be_one_character('Value'))
-        next = clone(self)
-        element_value = t['anything_but_chars'](escape_special(chars))
-        current_frame = next.get_current_frame()
-        current_frame['elements'].append(next.apply_quantifier(element_value))
-        return next
+        pass
 
     def anything_but_range(self, a, b):
-        str_a = str(a)
-        str_b = str(b)
-        assertion(len(str_a) == 1, must_be_single_character('a', str_a))
-        assertion(len(str_b) == 1, must_be_single_character('b', str_b))
-        assertion(ord(str_a) < ord(str_b), must_have_a_smaller_value(str_a, str_b))
-        next = clone(self)
-        element_value = t['anything_but_range']([a, b])
-        current_frame = next.get_current_frame()
-        current_frame['elements'].append(next.apply_quantifier(element_value))
-        return next
+        pass
 
     def string(self, s):
         assertion(type(s) is str, must_be_a_string('Value', s))
@@ -330,25 +272,10 @@ class RegexBuilder:
         return next
 
     def char(self, c):
-        assertion(type(c) is str, must_be_a_string('Value', c))
-        assertion(len(c) == 1, must_be_single_character('Value', c))
-        next = clone(self)
-        element_value = t['char'](escape_special(c))
-        current_frame = next.get_current_frame()
-        current_frame['elements'].append(next.apply_quantifier(element_value))
-        return next
+        pass
 
     def range(self, a, b):
-        str_a = str(a)
-        str_b = str(b)
-        assertion(len(str_a) == 1, must_be_single_character('a', str_a))
-        assertion(len(str_b) == 1, must_be_single_character('b', str_b))
-        assertion(ord(str_a) < ord(str_b), must_have_a_smaller_value(str_a, str_b))
-        next = clone(self)
-        element_value = t['range']([a, b])
-        current_frame = next.get_current_frame()
-        current_frame['elements'].append(next.apply_quantifier(element_value))
-        return next
+        pass
 
     def merge_subexpression(self, el, options, parent, increment_capture_groups):
         next_el = clone(el)
@@ -405,128 +332,13 @@ class RegexBuilder:
         return next
 
     def evaluate(self, el):
-        if el['type'] == 'noop':
-            return ''
-        if el['type'] == 'any_char':
-            return '.'
-        if el['type'] == 'whitespace_char':
-            return '\\s'
-        if el['type'] == 'non_whitespace_char':
-            return '\\S'
-        if el['type'] == 'digit':
-            return '\\d'
-        if el['type'] == 'non_digit':
-            return '\\D'
-        if el['type'] == 'word':
-            return '\\w'
-        if el['type'] == 'non_word':
-            return '\\W'
-        if el['type'] == 'word_boundary':
-            return '\\b'
-        if el['type'] == 'non_word_boundary':
-            return '\\B'
-        if el['type'] == 'start_of_input':
-            return '^'
-        if el['type'] == 'end_of_input':
-            return '$'
-        if el['type'] == 'new_line':
-            return '\\n'
-        if el['type'] == 'carriage_return':
-            return '\\r'
-        if el['type'] == 'tab':
-            return '\\t'
-        if el['type'] == 'null_byte':
-            return '\\0'
-        if el['type'] == 'string':
-            return el['value']
-        if el['type'] == 'char':
-            return el['value']
-        if el['type'] == 'range':
-            return '[{}-{}]'.format(el['value'][0], el['value'][1])
-        if el['type'] == 'anything_but_range':
-            return '[^{}-{}]'.format(el['value'][0], el['value'][1])
-        if el['type'] == 'any_of_chars':
-            return '[' + ''.join(el['value']) + ']'
-        if el['type'] == 'anything_but_chars':
-            return '[^' + ''.join(el['value']) + ']'
-        if el['type'] == 'named_back_reference':
-            return '\\k<{}>'.format(el['name'])
-        if el['type'] == 'back_reference':
-            return '\\{}'.format(el['index'])
-        if el['type'] == 'subexpression':
-            return ''.join(map(lambda e: self.evaluate(e), el['value']))
-        cg1 = ['optional', 'zero_or_more', 'zero_or_more_lazy', 'one_or_more', 'one_or_more_lazy']
-        if el['type'] in cg1:
-            inner = self.evaluate(el['value'])
-            with_group = "(?:{})".format(inner) if 'quantifiers_require_group' in el['value'] else inner
-            symbol = quantifier_table[el['type']]
-            return '{}{}'.format(with_group, symbol)
-        cg2 = ['between', 'between_lazy', 'at_least', 'exactly']
-        if el['type'] in cg2:
-            inner = self.evaluate(el['value'])
-            with_group = "(?:{})".format(inner) if 'quantifiers_require_group' in el['value'] else inner
-            return '{}{}'.format(with_group, quantifier_table[el['type']](el['times']))
-        if el['type'] == 'anything_but_string':
-            chars = ''.join(map(lambda c: '[^{}]'.format(c), el['value']))
-            return '(?:{})'.format(chars)
-        if el['type'] == 'assert_ahead':
-            evaluated = ''.join(map(lambda e: self.evaluate(e), el['value']))
-            return '(?={})'.format(evaluated)
-        if el['type'] == 'assert_behind':
-            evaluated = ''.join(map(lambda e: self.evaluate(e), el['value']))
-            return '(?<={})'.format(evaluated)
-        if el['type'] == 'assert_not_ahead':
-            evaluated = ''.join(map(lambda e: self.evaluate(e), el['value']))
-            return '(?!{})'.format(evaluated)
-        if el['type'] == 'assert_not_behind':
-            evaluated = ''.join(map(lambda e: self.evaluate(e), el['value']))
-            return '(?<!{})'.format(evaluated)
-        if el['type'] == 'any_of':
-            [fused, rest] = fuse_elements(el['value'])
-            if len(rest) == 0:
-                return '[{}]'.format(fused)
-            evaluated_rest = list(map(lambda e: self.evaluate(e), rest))
-            separator = '|' if len(evaluated_rest) > 0 and len(fused) > 0 else ''
-            return '(?:{}{}{})'.format('|'.join(evaluated_rest), separator, '[{}]'.format(fused) if fused else '')
-        if el['type'] == 'capture':
-            evaluated = ''.join(map(lambda e: self.evaluate(e), el['value']))
-            return '({})'.format(evaluated)
-        if el['type'] == 'named_capture':
-            evaluated = ''.join(map(lambda e: self.evaluate(e), el['value']))
-            return '(?P<{}>{})'.format(el['name'], evaluated)
-        if el['type'] == 'group':
-            evaluated = ''.join(map(lambda e: self.evaluate(e), el['value']))
-            return '(?:{})'.format(evaluated)
-
-        raise Exception('Can not process unsupported element type: {}'.format(el['type']))  # pragma: no cover
+        pass
 
     def get_regex_patterns_and_flags(self):
-        assertion(len(self.state['stack']) == 1, can_not_call_se(self.get_current_frame()['type']['type']))
-        pattern = "".join(list(map(lambda e: self.evaluate(e), self.get_current_element_array())))
-        flags = ""
-        for flag_name, enabled in self.state['flags'].items():
-            if enabled:
-                flags += flag_name
-        pattern = "(?:)" if pattern == "" else pattern
-        flags = "".join(sorted(flags))
-        return pattern, flags
+        pass
 
     def to_regex_string(self):
-        patterns, flags = self.get_regex_patterns_and_flags()
-        return '/{}/{}'.format(str(patterns.replace('\\ ', ' ')), str(flags))
+        pass
 
     def to_regex(self):
-        patterns, flags = self.get_regex_patterns_and_flags()
-        patterns = r"{}".format(patterns.replace("\\ ", ' '))
-        flag = 0
-        if flags != '':
-            for flag_name in flags:
-                if flag_name == 'D':
-                    flag |= getattr(re, 'DEBUG')
-                else:
-                    flag |= getattr(re, flag_name)
-
-        try:
-            return re.compile(patterns, flags=flag)
-        except Exception as e:
-            raise Exception('Can not compile regex: {}'.format(e))
+        pass

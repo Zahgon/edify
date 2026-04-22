@@ -14,16 +14,4 @@ def zip(zip: str, locale: str = "US") -> bool:
     Returns:
         bool: True if the string is a valid zip code, False otherwise.
     """
-
-    if not isinstance(locale, str):
-        raise TypeError("locale must be a string")
-
-    if locale == "":
-        raise ValueError("locale cannot be empty")
-
-    if locale not in locales:
-        print(locales)
-        raise ValueError("locale must be one of {}".format(locales))
-
-    pattern = ZIP_LOCALES[locales.index(locale)]["zip"]
-    return re.match(pattern, zip) is not None
+    pass
